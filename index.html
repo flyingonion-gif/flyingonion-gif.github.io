@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YO RAGE | Dr. YONGMIN KIM</title>
+<meta name="description" content="Bringing K-Dentistry / Digital Healthcare to the world">
+<meta property="og:title" content="YO RAGE | Dr. YONGMIN KIM">
+<meta property="og:description" content="Bringing K-Dentistry / Digital Healthcare to the world">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #fff; --fg: #000; --box: #dcdcdc; --box-soft: #ebebeb;
+    --sans: "IBM Plex Sans", "IBM Plex Sans KR", -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", "IBM Plex Sans KR", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column;
+    width: 100%; max-width: 860px; margin: 0 auto; padding: 0 24px;
+    font-family: var(--sans); color: var(--fg); line-height: 1.6;
+  }
+  html { background: var(--bg); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+  /* 배경에 떠다니는 점 */
+  #dots { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+
+  /* Light / Dark 슬라이더 */
+  .tone {
+    display: flex; justify-content: center; align-items: center; gap: 8px;
+    padding-top: 120px; font: 14px/1.4 var(--mono);
+  }
+  .tone output { display: inline-block; min-width: 4ch; }
+  .tone input {
+    -webkit-appearance: none; appearance: none; cursor: pointer;
+    width: 104px; height: 18px; border-radius: 9px;
+    background: linear-gradient(90deg, #fff, #0f0f0f);
+  }
+  .tone input::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--fg);
+  }
+  .tone input::-moz-range-thumb {
+    width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--fg);
+  }
+
+  main { flex: 1; padding: 88px 0 96px; }
+
+  /* 평소 YO RAGE, 커서를 대거나 탭하면 YONG STORAGE */
+  h1 {
+    display: flex; gap: 0.04em; width: fit-content; white-space: nowrap;
+    font: 600 clamp(30px, 11vw, 82px)/1.15 var(--mono);
+  }
+  h1 span { display: flex; padding: 0 0.08em; border-radius: 0.08em; background: var(--box); }
+  h1 span + span { background: var(--box-soft); }
+  h1 i {
+    flex: none; max-width: 0; overflow: hidden; font-style: normal; opacity: 0.65;
+    transition: max-width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  h1:hover i, h1:focus i { max-width: 3ch; }
+  @media (prefers-reduced-motion: reduce) { h1 i { transition: none; } }
+  .name { margin-bottom: 16px; font: 16px/1.6 var(--mono); }
+  .rule { width: 42px; height: 3px; margin: 20px 0 28px; background: var(--fg); }
+  .lead { font-size: clamp(20px, 3vw, 23px); line-height: 1.5; }
+  .meta { margin-top: 12px; font: 15px/1.8 var(--mono); }
+
+  h2 {
+    display: inline-block; margin: 88px 0 16px; padding: 3px 8px;
+    border-radius: 3px; background: var(--box); font: 600 14px/1.3 var(--mono);
+  }
+  .links { padding: 0; list-style: none; font: 16px/1.6 var(--mono); }
+  .links a { display: inline-flex; padding: 4px 0; text-decoration: none; }
+  .links b { width: 11ch; font-weight: 400; }
+  .links a:hover span { text-decoration: underline; text-underline-offset: 5px; }
+
+  footer { padding-bottom: 40px; text-align: center; font: 14px/1.4 var(--mono); }
+</style>
+</head>
+<body>
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <header>
+    <label class="tone">
+      <span>Light</span>
+      <input id="tone" type="range" min="0" max="1" step="0.01" value="0" aria-label="화면 밝기: Light에서 Dark까지">
+      <span>Dark <output id="tone-value" for="tone">0.00</output></span>
+    </label>
+  </header>
+
+  <main>
+    <p class="name">Dr. YONGMIN KIM / 김용민</p>
+    <h1 tabindex="0" aria-label="YONG STORAGE"><span>YO<i>NG</i></span><span><i>STO</i>RAGE</span></h1>
+    <div class="rule"></div>
+    <p class="lead">Bringing K-Dentistry / Digital Healthcare to the world</p>
+    <p class="meta">Yonsei University, College of Dentistry | Student Doctor | Founder of JAAKI</p>
+
+    <h2>Links</h2>
+    <ul class="links">
+      <li><a href="https://www.instagram.com/yong_maan_" target="_blank" rel="noopener"><b>instagram</b><span>@yong_maan_ ↗</span></a></li>
+      <li><a href="https://www.linkedin.com/in/yongmin-kim-100b103b2/" target="_blank" rel="noopener"><b>linkedin</b><span>Yongmin Kim ↗</span></a></li>
+      <li><a href="https://substack.com/@1234328970/notes" target="_blank" rel="noopener"><b>substack</b><span>Notes ↗</span></a></li>
+    </ul>
+  </main>
+
+  <footer>YO RAGE &nbsp;© 2026</footer>
+
+<script>
+  const input = document.getElementById('tone');
+  const output = document.getElementById('tone-value');
+  const root = document.documentElement.style;
+  const gray = v => `rgb(${v},${v},${v})`;
+
+  function setTone(t) {
+    const bg = Math.round(255 - 240 * t);
+    const darkText = bg >= 118;
+    // 중간 밝기에서는 박스 명도 방향을 뒤집어 글자 대비를 유지
+    const shift = darkText ? (bg >= 153 ? -35 : 25) : (bg <= 94 ? 24 : -30);
+    root.setProperty('--bg', gray(bg));
+    root.setProperty('--fg', darkText ? '#000' : '#fff');
+    root.setProperty('--box', gray(bg + shift));
+    root.setProperty('--box-soft', gray(bg + Math.round(shift * 0.55)));
+    root.colorScheme = darkText ? 'light' : 'dark';
+    output.value = t.toFixed(2);
+  }
+
+  let saved = 0;
+  try { saved = Number(localStorage.getItem('tone')) || 0; } catch {}
+  input.value = saved;
+  setTone(Number(input.value));
+  input.addEventListener('input', () => {
+    setTone(Number(input.value));
+    try { localStorage.setItem('tone', input.value); } catch {}
+  });
+
+  // 배경에 떠다니는 점
+  const DOT_COUNT = 30;
+  const canvas = document.getElementById('dots');
+  const ctx = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const dots = Array.from({ length: DOT_COUNT }, () => {
+    const angle = rand(0, Math.PI * 2), speed = rand(5, 14); // 초당 px
+    return {
+      x: Math.random(), y: Math.random(), // 화면 크기 대비 위치
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+      r: rand(5.0, 2.8), alpha: rand(0.12, 0.3),
+    };
+  });
+  let w, h;
+  function resize() {
+    const dpr = devicePixelRatio || 1;
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  // 화면 밖으로 나가면 반대편에서 다시 등장
+  const wrap = v => v < -0.02 ? 1.02 : v > 1.02 ? -0.02 : v;
+  let last = performance.now();
+  function draw(now) {
+    const dt = still.matches ? 0 : Math.max(0, Math.min((now - last) / 1000, 0.1));
+    last = now;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = document.documentElement.style.getPropertyValue('--fg');
+    for (const d of dots) {
+      d.x = wrap(d.x + d.vx * dt / w);
+      d.y = wrap(d.y + d.vy * dt / h);
+      ctx.globalAlpha = d.alpha;
+      ctx.beginPath();
+      ctx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(draw);
+</script>
+</body>
+</html>
